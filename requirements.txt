@@ -1,0 +1,9 @@
+rdkit
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+requests
+tqdm

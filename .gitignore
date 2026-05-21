@@ -1,0 +1,20 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+
+# Data files (large files should be ignored)
+data/raw_dpp4_data.csv
+data/*.npy
+
+# Model weights/binaries (large binary files)
+models/*.pkl

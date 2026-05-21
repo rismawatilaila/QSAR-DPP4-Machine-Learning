@@ -1,0 +1,2 @@
+best_model:svm_model.pkl
+split_method:scaffold
