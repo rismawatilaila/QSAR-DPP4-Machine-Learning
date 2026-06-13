@@ -103,13 +103,17 @@ python3 run_pipeline.py --split scaffold --threshold 500 --force-download
 - Menggunakan kernel RBF (*Radial Basis Function*) dengan probabilitas aktif.
 - Parameter: `C=1.0`, `kernel='rbf'`, `probability=True`.
 
-#### 3. 🏆 Ensemble — Soft Voting Classifier *(Pengembangan Terbaru)*
-- Menggabungkan prediksi **RF + SVM** menggunakan *soft voting*.
-- **Soft Voting:** Merata-ratakan nilai probabilitas kelas dari setiap model, lalu memilih kelas dengan probabilitas tertinggi.
-- Strategi ini meningkatkan robustness dan stabilitas prediksi secara keseluruhan.
-- Jika XGBoost tersedia, model ini juga diikutsertakan sebagai komponen ketiga.
+#### 3. 🌿 XGBoost *(eXtreme Gradient Boosting)*
+- Algoritma *gradient boosting* yang sangat efisien dan populer di kompetisi data science.
+- Membangun pohon keputusan secara berurutan, di mana tiap pohon baru memperbaiki kesalahan pohon sebelumnya.
+- Parameter: `eval_metric='logloss'`, `random_state=42`.
 
-> **Mengapa Ensemble?** Setiap model individu memiliki kelebihan dan kekurangan masing-masing. Dengan menggabungkannya, kesalahan prediksi satu model dapat dikompensasi oleh model lainnya, sehingga prediksi akhir menjadi lebih akurat dan andal.
+### 4. 🏆 Ensemble — Soft Voting Classifier *(3 Model)*
+- Menggabungkan prediksi **RF + SVM + XGBoost** menggunakan *soft voting*.
+- **Soft Voting:** Merata-ratakan nilai probabilitas kelas dari ketiga model, lalu memilih kelas dengan probabilitas rata-rata tertinggi.
+- Strategi ini meningkatkan robustness dan stabilitas prediksi secara keseluruhan.
+
+> **Mengapa Ensemble?** Setiap model individu memiliki kelebihan dan kekurangan masing-masing. Dengan menggabungkan RF + SVM + XGBoost, kesalahan prediksi satu model dapat dikompensasi oleh model lainnya, sehingga prediksi akhir menjadi lebih akurat dan andal.
 
 ---
 
@@ -124,8 +128,9 @@ python3 run_pipeline.py --split scaffold --threshold 500 --force-download
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | MCC |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 🏆 **Ensemble** | **88.71%** | 89.52% | **97.31%** | **93.25%** | **89.88%** | 0.6098 |
-| ⚙️ **SVM** | 88.96% | 89.21% | 98.10% | 93.44% | 88.71% | **0.6178** |
+| 🏆 **Ensemble** (RF+SVM+XGB) | 89.21% | 90.16% | 97.15% | 93.53% | **90.09%** | **0.6305** |
+| ⚙️ **SVM** | **88.96%** | 89.21% | **98.10%** | **93.44%** | 88.71% | 0.6178 |
+| 🌿 **XGBoost** | 88.07% | 89.91% | 95.89% | 92.80% | 88.82% | 0.5924 |
 | 🌲 **Random Forest** | 87.94% | 89.08% | 96.84% | 92.80% | 89.12% | 0.5812 |
 
 > **Catatan:** Recall yang sangat tinggi (>96%) menunjukkan model sangat sensitif — hanya sedikit senyawa aktif yang salah diprediksi sebagai inaktif (sangat penting dalam *virtual drug screening*).

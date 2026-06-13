@@ -1,0 +1,80 @@
+2026-06-13 17:36:09 [INFO] ======================================================================
+2026-06-13 17:36:09 [INFO]            PIPELINE RISET QSAR TARGET DPP4 (CHEMBL284)                
+2026-06-13 17:36:09 [INFO] ======================================================================
+2026-06-13 17:36:09 [INFO] Langkah 1: Menggunakan data mentah yang sudah ada di: data/raw_dpp4_data.csv
+2026-06-13 17:36:09 [INFO] ----------------------------------------------------------------------
+2026-06-13 17:36:09 [INFO] Langkah 2: Memulai Preprocessing & Kurasi Data...
+2026-06-13 17:36:09 [INFO] Mulai pemrosesan data dari: data/raw_dpp4_data.csv...
+2026-06-13 17:36:09 [INFO] Jumlah baris awal data mentah: 5752
+2026-06-13 17:36:09 [INFO] Setelah menghapus baris tanpa SMILES: 5748
+2026-06-13 17:36:09 [INFO] Setelah memfilter standard_type='IC50' dan standard_relation='=': 4847
+2026-06-13 17:36:09 [INFO] Setelah memfilter standard_units='nM': 4827
+2026-06-13 17:36:09 [INFO] Menstandarkan struktur kimia SMILES (penghapusan garam dan kanonikalisasi)...
+2026-06-13 17:36:10 [INFO] Setelah standardisasi struktur kimia: 4827
+2026-06-13 17:36:10 [INFO] Menggabungkan data duplikat (menggunakan median pIC50)...
+2026-06-13 17:36:10 [INFO] Jumlah senyawa unik setelah penggabungan duplikat: 3937
+2026-06-13 17:36:10 [INFO] Jumlah senyawa Aktif (1, IC50 <= 1000.0 nM): 3174
+2026-06-13 17:36:10 [INFO] Jumlah senyawa Inaktif (0, IC50 > 1000.0 nM): 763
+2026-06-13 17:36:10 [INFO] Selesai! Data bersih berhasil disimpan di: data/cleaned_dpp4_data.csv
+2026-06-13 17:36:10 [INFO] ----------------------------------------------------------------------
+2026-06-13 17:36:10 [INFO] Langkah 3: Memulai Ekstraksi Fitur (Morgan Fingerprint)...
+2026-06-13 17:36:10 [INFO] Mulai ekstraksi fitur (Morgan Fingerprint, nBits=2048, radius=2) dari: data/cleaned_dpp4_data.csv...
+2026-06-13 17:36:10 [INFO] Jumlah senyawa untuk diproses: 3937
+2026-06-13 17:36:11 [INFO] Fitur berhasil diekstrak!
+2026-06-13 17:36:11 [INFO] Dimensi X (Fitur): (3937, 2048)
+2026-06-13 17:36:11 [INFO] Dimensi y (Label): (3937,)
+2026-06-13 17:36:11 [INFO] File fitur disimpan di:
+2026-06-13 17:36:11 [INFO]   - X: data/features_x.npy
+2026-06-13 17:36:11 [INFO]   - y: data/features_y.npy
+2026-06-13 17:36:11 [INFO]   - Metadata: data/features_smiles.csv
+2026-06-13 17:36:11 [INFO] ----------------------------------------------------------------------
+2026-06-13 17:36:11 [INFO] Langkah 4: Memulai Pelatihan Model (RF, SVM, XGBoost, & Ensemble) & Cross-Validation...
+2026-06-13 17:36:11 [INFO] Memulai pelatihan model dengan pembagian data: SCAFFOLD...
+2026-06-13 17:36:12 [INFO] Ukuran Data Latih (Train Set): 3149 (Aktif: 2542, Inaktif: 607)
+2026-06-13 17:36:12 [INFO] Ukuran Data Uji (Test Set): 788 (Aktif: 632, Inaktif: 156)
+2026-06-13 17:36:12 [INFO] Menambahkan Ensemble Model (Soft Voting Classifier) ke dalam daftar model...
+2026-06-13 17:36:12 [INFO] 
+--- Evaluasi Menggunakan 5-Fold Cross-Validation pada Data Latih ---
+2026-06-13 17:36:12 [INFO] Menjalankan CV untuk Random_Forest...
+2026-06-13 17:36:15 [INFO]   > CV Mean ROC-AUC: 0.9101 | Accuracy: 0.9050 | F1-Score: 0.9429
+2026-06-13 17:36:15 [INFO] Menjalankan CV untuk SVM...
+2026-06-13 17:36:48 [INFO]   > CV Mean ROC-AUC: 0.9191 | Accuracy: 0.9079 | F1-Score: 0.9448
+2026-06-13 17:36:48 [INFO] Menjalankan CV untuk XGBoost...
+2026-06-13 17:36:50 [INFO]   > CV Mean ROC-AUC: 0.9171 | Accuracy: 0.9057 | F1-Score: 0.9428
+2026-06-13 17:36:50 [INFO] Menjalankan CV untuk Ensemble...
+2026-06-13 17:37:25 [INFO]   > CV Mean ROC-AUC: 0.9222 | Accuracy: 0.9127 | F1-Score: 0.9474
+2026-06-13 17:37:25 [INFO] 
+--- Melatih Model Akhir pada Seluruh Data Latih ---
+2026-06-13 17:37:25 [INFO] Model terbaik berdasarkan CV ROC-AUC: Ensemble
+2026-06-13 17:37:25 [INFO] Melatih model Random_Forest...
+2026-06-13 17:37:25 [INFO] Model Random_Forest disimpan di: models/random_forest_model.pkl
+2026-06-13 17:37:25 [INFO] Melatih model SVM...
+2026-06-13 17:37:42 [INFO] Model SVM disimpan di: models/svm_model.pkl
+2026-06-13 17:37:42 [INFO] Melatih model XGBoost...
+2026-06-13 17:37:42 [INFO] Model XGBoost disimpan di: models/xgboost_model.pkl
+2026-06-13 17:37:42 [INFO] Melatih model Ensemble...
+2026-06-13 17:37:59 [INFO] Model Ensemble disimpan di: models/ensemble_model.pkl
+2026-06-13 17:37:59 [INFO] ----------------------------------------------------------------------
+2026-06-13 17:37:59 [INFO] Langkah 5: Memulai Evaluasi Model pada Data Uji & Pembuatan Laporan...
+2026-06-13 17:37:59 [INFO] Memulai evaluasi model pada data uji independen...
+2026-06-13 17:37:59 [INFO] Mengevaluasi model: Random Forest...
+2026-06-13 17:37:59 [INFO] Mengevaluasi model: Svm...
+2026-06-13 17:38:01 [INFO] Mengevaluasi model: Ensemble...
+2026-06-13 17:38:02 [INFO] Mengevaluasi model: Xgboost...
+2026-06-13 17:38:02 [INFO] 
+--- Hasil Evaluasi Akhir pada Data Uji Independen (Scaffold Split) ---
+2026-06-13 17:38:02 [INFO] 
+        Model  Accuracy  Precision   Recall  F1-Score  ROC-AUC      MCC
+     Ensemble  0.892132   0.901615 0.971519  0.935263 0.900940 0.630493
+Random Forest  0.879442   0.890830 0.968354  0.927976 0.891208 0.581209
+      Xgboost  0.880711   0.899110 0.958861  0.928025 0.888247 0.592393
+          Svm  0.889594   0.892086 0.981013  0.934439 0.887080 0.617829
+2026-06-13 17:38:03 [INFO] Grafik Confusion Matrix disimpan di: reports/confusion_matrix.png
+2026-06-13 17:38:03 [INFO] Model terbaik adalah Ensemble. Menggunakan komponen Random Forest untuk visualisasi Feature Importance.
+2026-06-13 17:38:03 [INFO] Grafik Feature Importance disimpan di: reports/feature_importance.png
+2026-06-13 17:38:03 [INFO] Semua grafik evaluasi selesai diperbarui di folder: reports
+2026-06-13 17:38:03 [INFO]   - Kurva ROC: reports/roc_curve.png
+2026-06-13 17:38:03 [INFO]   - Tabel Metrik CSV: reports/model_evaluation_metrics.csv
+2026-06-13 17:38:03 [INFO] ======================================================================
+2026-06-13 17:38:03 [INFO]    PIPELINE SELESAI DIJALANKAN! SILAKAN PERIKSA FOLDER 'reports/'     
+2026-06-13 17:38:03 [INFO] ======================================================================
